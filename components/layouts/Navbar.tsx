@@ -44,12 +44,12 @@ export default function Navbar() {
               Projects
             </Link>
 
-            <Link
+            {/* <Link
               href="/vlogs"
               className="hover:text-white transition"
             >
               Vlogs
-            </Link>
+            </Link> */}
 
             <Link
               href="#contact"
@@ -105,13 +105,13 @@ export default function Navbar() {
                 Projects
               </Link>
 
-              <Link
+              {/* <Link
                 href="/about"
                 onClick={() => setOpen(false)}
                 className="hover:text-white transition"
               >
                 Vlogs
-              </Link>
+              </Link> */}
 
               <Link
                 href="#contact"
