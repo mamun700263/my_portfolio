@@ -1,144 +1,122 @@
+
+const codingProfiles = [
+  {
+    name: "GeeksForGeeks",
+    href: "https://www.geeksforgeeks.org/user/mamun700263/",
+  },
+  {
+    name: "LeetCode",
+    href: "https://leetcode.com/u/mamun700263/",
+  },
+  {
+    name: "Codeforces",
+    href: "https://codeforces.com/profile/mamun700263",
+  },
+  {
+    name: "CodeChef",
+    href: "https://www.codechef.com/users/mamun700263",
+  },
+];
+
+const highlights = [
+  { label: "Primary Focus", value: "Backend Engineering" },
+  { label: "Core Stack", value: "Python · Django · FastAPI" },
+  { label: "Problem Solving", value: "1,100+ DSA Problems" },
+  { label: "Education", value: "BSc Computer Science" },
+  { label: "Competitive Programming", value: "ICPC Dhaka Regional 2024" },
+  { label: "Technical Leadership", value: "Wrexham's First ICPC Team" },
+];
+
+const emphasisClass = "font-semibold text-gray-900 dark:text-white";
+
+const linkClass =
+  "text-gray-900 underline decoration-gray-400 underline-offset-4 hover:decoration-current dark:text-white";
+
 export default function AboutSection() {
   return (
     <section
       id="about"
-      className="py-24 px-6 max-w-6xl mx-auto"
+      aria-labelledby="about-heading"
+      className="mx-auto max-w-6xl px-6 py-20 md:py-24"
     >
       <div className="max-w-4xl">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
+        <h2
+          id="about-heading"
+          className="mb-8 text-3xl font-bold tracking-tight text-gray-900 dark:text-white md:text-4xl"
+        >
           About Me
         </h2>
 
-        <div className="space-y-6 text-gray-300 text-base md:text-lg leading-relaxed">
+        <div className="space-y-6 text-base leading-relaxed text-gray-600 dark:text-gray-300 md:text-lg">
           <p>
             I’m a Computer Science student at{" "}
-            <strong className="text-white">Wrexham University</strong> and a
-            backend-focused developer working mainly with Python, Django,
-            FastAPI, PostgreSQL, Redis, and Docker.
+            <strong className={emphasisClass}>Wrexham University</strong>{" "}
+            and a backend engineer focused on Python, Django, FastAPI,
+            PostgreSQL, Redis, and Docker.
           </p>
 
           <p>
-            I like building systems that are{" "}
-            <strong className="text-white">
-              reliable, maintainable, and scalable
-            </strong>
-            . I’ve worked on production projects including a school
-            management platform used by{" "}
-            <strong className="text-white">500+ users</strong> and an uptime
-            monitoring platform with background workers, Redis,
-            authentication, APIs, and PostgreSQL.
-          </p>
-
-          <p>
-            Alongside development, I’m quite interested in{" "}
-            <strong className="text-white">
-              algorithms and problem solving
-            </strong>
-            . I’ve solved 1100+ DSA problems across{" "}
-            <a
-              href="https://www.geeksforgeeks.org/user/mamun700263/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:underline"
-            >
-              GeeksForGeeks
-            </a>
-            ,{" "}
-            <a
-              href="https://leetcode.com/u/mamun700263/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:underline"
-            >
-              LeetCode
-            </a>
-            ,{" "}
-            <a
-              href="https://codeforces.com/profile/mamun700263"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:underline"
-            >
-              Codeforces
-            </a>
-            , and{" "}
-            <a
-              href="https://www.codechef.com/users/mamun700263"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:underline"
-            >
-              CodeChef
-            </a>
-            . I also represented{" "}
-            <strong className="text-white">
-              CCN University of Science and Technology
+            I build{" "}
+            <strong className={emphasisClass}>
+              reliable, maintainable backend systems
             </strong>{" "}
-            at the{" "}
-            <strong className="text-white">2024 ICPC Dhaka Regional</strong>.
+            for real-world problems. My work includes a school management
+            platform used by 500+ students, teachers, and staff, and TavDev
+            Monitor, an uptime monitoring platform with background workers,
+            authentication, and concurrency-safe quota management.
           </p>
 
           <p>
-            I’ve also had the chance to work with and lead other developers,
-            including mentoring people who were completely new to coding.
-            I’ve led the backend side of projects, reviewed code through Git
-            and GitHub, and helped newer developers get comfortable with
-            backend development, testing, and system design.
+            I’ve solved more than 1,100 DSA problems across{" "}
+            {codingProfiles.map((profile, index) => (
+              <span key={profile.name}>
+                {index > 0 &&
+                  (index === codingProfiles.length - 1 ? ", and " : ", ")}
+                <a
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  {profile.name}
+                </a>
+              </span>
+            ))}
+            . I represented CCN University of Science and Technology at the
+            2024 ICPC Dhaka Regional.
           </p>
 
           <p>
-            Right now, I’m spending a lot of time on{" "}
-            <strong className="text-white">
-              algorithms, systems, and backend engineering
+            At Wrexham University, I took the initiative to organise and
+            lead its first-ever ICPC team and participated in UKIEPC 2026.
+            Beyond competitive programming, I lead backend development,
+            review code, coordinate with developers, and mentor teammates
+            in backend engineering and testing.
+          </p>
+
+          <p>
+            My current focus is{" "}
+            <strong className={emphasisClass}>
+              backend architecture, systems engineering, and algorithms
             </strong>
-            , while looking for opportunities where I can work on real
-            production problems and keep improving as an engineer.
+            . I’m looking for opportunities to contribute to production
+            software, take ownership of technical challenges, and grow
+            through demanding engineering work.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          <div>
-            <p className="text-sm text-gray-500 mb-1">Primary Focus</p>
-            <p className="text-white font-medium">
-              Backend Engineering
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500 mb-1">Core Stack</p>
-            <p className="text-white font-medium">
-              Python · Django · FastAPI
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500 mb-1">Problem Solving</p>
-            <p className="text-white font-medium">
-              1100+ DSA Problems
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500 mb-1">Education</p>
-            <p className="text-white font-medium">
-              BSc Computer Science
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500 mb-1">ICPC</p>
-            <p className="text-white font-medium">
-              Dhaka Regional 2024
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500 mb-1">Current Direction</p>
-            <p className="text-white font-medium">
-              Backend · Systems · Infrastructure
-            </p>
-          </div>
-        </div>
+        <dl className="mt-12 grid grid-cols-1 gap-x-8 gap-y-7 border-t border-gray-200 pt-8 dark:border-gray-800 sm:grid-cols-2 md:grid-cols-3">
+          {highlights.map(({ label, value }) => (
+            <div key={label}>
+              <dt className="mb-1 text-sm text-gray-500 dark:text-gray-400">
+                {label}
+              </dt>
+              <dd className="font-medium text-gray-900 dark:text-white">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

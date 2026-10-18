@@ -1,37 +1,79 @@
+
 export type Skill = {
   name: string;
   icon: string;
 };
 
-export const skills: Skill[] = [
-  // Backend
-  { name: "Python", icon: "/icons/python.svg" },
-  { name: "Django", icon: "/icons/django.svg" },
-  { name: "Django REST Framework", icon: "/icons/django.svg" },
-  { name: "FastAPI", icon: "/icons/fastapi.svg" },
-  { name: "Celery", icon: "/icons/Celery.svg" },
-  { name: "REST APIs", icon: "/icons/RestAPI.svg" },
+export type SkillCategory = {
+  title: string;
+  skills: Skill[];
+};
 
-  // Databases & Infrastructure
-  { name: "PostgreSQL", icon: "/icons/PostgresSQL.svg" },
-  { name: "SQL", icon: "/icons/sql.svg" },
-  { name: "Redis", icon: "/icons/Redis.svg" },
-  { name: "SQLAlchemy", icon: "/icons/sqlalchemy.svg" },
-  { name: "Docker", icon: "/icons/Docker.svg" },
-  { name: "Linux", icon: "/icons/linux.svg" },
+export const skillCategories: SkillCategory[] = [
+  {
+    title: "Programming Languages",
+    skills: [
+      { name: "Python", icon: "/icons/python.svg" },
+      { name: "C++", icon: "/icons/cpp.svg" },
+      { name: "SQL", icon: "/icons/sql.svg" },
+      { name: "Bash", icon: "/icons/bash.svg" },
+    ],
+  },
+  {
+    title: "Backend Engineering",
+    skills: [
+      { name: "Django", icon: "/icons/django.svg" },
+      { name: "Django REST Framework", icon: "/icons/django.svg" },
+      { name: "FastAPI", icon: "/icons/fastapi.svg" },
+      { name: "Celery", icon: "/icons/Celery.svg" },
+      { name: "SQLAlchemy", icon: "/icons/sqlalchemy.svg" },
+      { name: "REST APIs", icon: "/icons/RestAPI.svg" },
+    ],
+  },
+  {
+    title: "Databases & Infrastructure",
+    skills: [
+      { name: "PostgreSQL", icon: "/icons/PostgresSQL.svg" },
+      { name: "Redis", icon: "/icons/Redis.svg" },
+      { name: "Docker", icon: "/icons/Docker.svg" },
+      { name: "Linux", icon: "/icons/linux.svg" },
+    ],
+  },
+  {
+    title: "Automation & Web Scraping",
+    skills: [
+      { name: "Scrapy", icon: "/icons/scrapy.svg" },
+      { name: "Playwright", icon: "/icons/playwright.svg" },
+    ],
+  },
+  {
+    title: "Developer Tools & Frontend",
+    skills: [
+      { name: "Git", icon: "/icons/git.svg" },
+      { name: "GitHub Actions", icon: "/icons/github-actions.svg" },
+      { name: "React", icon: "/icons/react.svg" },
+      { name: "Next.js", icon: "/icons/nextjs.svg" },
+      { name: "Tailwind CSS", icon: "/icons/tailwind.svg" },
+    ],
+  },
+];
 
-  // Automation & Scraping
-  { name: "Scrapy", icon: "/icons/scrapy.svg" },
-  { name: "Playwright", icon: "/icons/playwright.svg" },
+export const engineeringCapabilities = [
+  "API design",
+  "Database design",
+  "Authentication & authorization",
+  "Concurrency control",
+  "Background processing",
+  "Automated testing",
+  "Code review",
+  "CI/CD",
+];
 
-  // Development
-  { name: "Git", icon: "/icons/git.svg" },
-  { name: "GitHub Actions", icon: "/icons/github-actions.svg" },
-  { name: "Bash", icon: "/icons/bash.svg" },
-  { name: "C++", icon: "/icons/cpp.svg" },
-
-  // Frontend
-  { name: "Next.js", icon: "/icons/nextjs.svg" },
-  { name: "React", icon: "/icons/react.svg" },
-  { name: "Tailwind CSS", icon: "/icons/tailwind.svg" },
+export const professionalSkills = [
+  "Technical leadership",
+  "Mentoring & knowledge sharing",
+  "Team coordination",
+  "Technical communication",
+  "Analytical problem-solving",
+  "Project prioritization",
 ];
