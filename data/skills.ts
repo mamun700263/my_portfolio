@@ -14,9 +14,9 @@ export const skillCategories: SkillCategory[] = [
     title: "Programming Languages",
     skills: [
       { name: "Python", icon: "/icons/python.svg" },
-      { name: "C++", icon: "/icons/cpp.svg" },
+      { name: "C++", icon: "/icons/cpp.png" },
       { name: "SQL", icon: "/icons/sql.svg" },
-      { name: "Bash", icon: "/icons/bash.svg" },
+      { name: "Bash", icon: "/icons/bash.png" },
     ],
   },
   {
@@ -26,7 +26,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Django REST Framework", icon: "/icons/django.svg" },
       { name: "FastAPI", icon: "/icons/fastapi.svg" },
       { name: "Celery", icon: "/icons/Celery.svg" },
-      { name: "SQLAlchemy", icon: "/icons/sqlalchemy.svg" },
+      { name: "SQLAlchemy", icon: "/icons/sqlalchemy.png" },
       { name: "REST APIs", icon: "/icons/RestAPI.svg" },
     ],
   },
@@ -36,7 +36,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "PostgreSQL", icon: "/icons/PostgresSQL.svg" },
       { name: "Redis", icon: "/icons/Redis.svg" },
       { name: "Docker", icon: "/icons/Docker.svg" },
-      { name: "Linux", icon: "/icons/linux.svg" },
+      { name: "Linux", icon: "/icons/linux.png" },
     ],
   },
   {
@@ -50,10 +50,10 @@ export const skillCategories: SkillCategory[] = [
     title: "Developer Tools & Frontend",
     skills: [
       { name: "Git", icon: "/icons/git.svg" },
-      { name: "GitHub Actions", icon: "/icons/github-actions.svg" },
+      { name: "GitHub Actions", icon: "/icons/github-actions.png" },
       { name: "React", icon: "/icons/react.svg" },
-      { name: "Next.js", icon: "/icons/nextjs.svg" },
-      { name: "Tailwind CSS", icon: "/icons/tailwind.svg" },
+      { name: "Next.js", icon: "/icons/nextjs.webp" },
+      { name: "Tailwind CSS", icon: "/icons/tailwind.jpeg" },
     ],
   },
 ];
