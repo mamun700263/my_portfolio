@@ -6,8 +6,8 @@ import { FiExternalLink } from "react-icons/fi";
 const highlights = [
   "1,100+ DSA Problems Solved",
   "Backend Engineering & Automation",
-  "ICPC Dhaka Regional 2024",
-  "UKIEPC 2026",
+  "ICPC Asia Dhaka Regional 2024",
+  "ICPC UK and Ireland 2026",
 ];
 const actions = [
   {
