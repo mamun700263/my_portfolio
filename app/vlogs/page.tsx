@@ -1,12 +1,31 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Notes",
+  robots: { index: false, follow: true },
+};
+
 export default function VlogsPage() {
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center px-6">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold mb-3">Vlogs</h1>
-        <p className="text-gray-400">
-          This page is currently under construction. Might take a few more years.
-        </p>
-      </div>
-    </main>
+    <section className="mx-auto flex min-h-[60vh] max-w-7xl flex-col items-start justify-center px-6 py-20 sm:px-8 lg:px-12">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+        Field notes
+      </p>
+      <h1 className="max-w-2xl text-4xl font-semibold tracking-[-0.05em] text-[var(--foreground)] sm:text-5xl">
+        Ideas are better when shared.
+      </h1>
+      <p className="mt-5 max-w-xl leading-7 text-[var(--muted)]">
+        I&apos;m collecting notes on backend engineering, systems, and the
+        lessons learned while building. In the meantime, take a look at the
+        projects I&apos;ve been working on.
+      </p>
+      <Link
+        href="/#projects"
+        className="mt-8 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white"
+      >
+        Explore selected work
+      </Link>
+    </section>
   );
 }

@@ -41,8 +41,9 @@ export async function POST(req: Request) {
     });
     console.log('Email sent successfully!');
     return NextResponse.json({ message: 'Email sent successfully!' });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('SMTP send error:', err);
-    return NextResponse.json({ error: err.message || 'Email failed' }, { status: 500 });
+    const error = err instanceof Error ? err.message : 'Email failed';
+    return NextResponse.json({ error }, { status: 500 });
   }
 }

@@ -16,9 +16,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Md Abdullah All Mamun | Backend Engineer",
+  title: {
+    default: "Md Abdullah All Mamun | Backend Engineer",
+    template: "%s | Md Abdullah All Mamun",
+  },
   description:
-    "Portfolio of Md Abdullah All Mamun – backend engineer specializing in Python, Django, FastAPI, and automation systems.",
+    "Md Abdullah All Mamun is a backend engineer building reliable APIs, automation, and scalable systems with Python, Django, FastAPI, and PostgreSQL.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -33,9 +36,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Navbar />
-        <main className="min-h-screen flex flex-col">
-          {children}
-        </main>
+        <main className="min-h-screen">{children}</main>
         <Footer />
       </body>
     </html>

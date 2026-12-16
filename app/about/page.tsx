@@ -1,12 +1,12 @@
+import type { Metadata } from "next";
+import AboutSection from "@/components/sections/About";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Meet Md Abdullah All Mamun, a Computer Science student and backend engineer focused on Python, APIs, and reliable systems.",
+};
+
 export default function AboutPage() {
-  return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center px-6">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold mb-3">About Me</h1>
-        <p className="text-gray-400">
-          This page is currently under construction. Might take a few more years.
-        </p>
-      </div>
-    </main>
-  );
+  return <AboutSection standalone />;
 }

@@ -14,8 +14,8 @@ function CapabilityGroup({
   items: string[];
 }) {
   return (
-    <div>
-      <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
+    <div className="rounded-2xl border border-[var(--border)] bg-white/[0.02] p-5 sm:p-6">
+      <h3 className="mb-4 text-base font-semibold text-[var(--foreground)]">
         {title}
       </h3>
 
@@ -23,7 +23,7 @@ function CapabilityGroup({
         {items.map((item) => (
           <li
             key={item}
-            className="rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 dark:border-gray-700 dark:text-gray-300"
+            className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)] sm:text-sm"
           >
             {item}
           </li>
@@ -33,51 +33,63 @@ function CapabilityGroup({
   );
 }
 
-export default function SkillSection() {
+export default function SkillSection({
+  standalone = false,
+}: {
+  standalone?: boolean;
+}) {
+  const Heading = standalone ? "h1" : "h2";
+
   return (
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="mx-auto max-w-6xl px-6 py-20 md:py-24"
+      className="mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 md:py-28 lg:px-12"
     >
-      <div className="mb-12">
-        <h2
-          id="skills-heading"
-          className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white md:text-4xl"
-        >
-          Skills & Technologies
-        </h2>
-
-        <p className="mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
-          Technologies I use to build backend systems, APIs, automation
-          platforms, and maintainable software.
+      <div className="mb-12 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+            The toolbox
+          </p>
+          <Heading
+            id="skills-heading"
+            className="text-3xl font-semibold tracking-[-0.04em] text-[var(--foreground)] sm:text-4xl"
+          >
+            Built for the backend
+          </Heading>
+        </div>
+        <p className="max-w-lg leading-7 text-[var(--muted)]">
+          The tools I use to design dependable APIs, automate workflows, and
+          make complex systems easier to operate.
         </p>
       </div>
 
-      <div className="space-y-12">
+      <div className="grid gap-4 sm:grid-cols-2">
         {skillCategories.map((category) => (
-          <div key={category.title}>
-            <h3 className="mb-6 text-lg font-semibold text-gray-700 dark:text-gray-300">
+          <div
+            key={category.title}
+            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+          >
+            <h3 className="mb-5 text-sm font-semibold text-[var(--foreground)]">
               {category.title}
             </h3>
-
-            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            <ul className="grid grid-cols-2 gap-2.5">
               {category.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-gray-200 p-4 transition-colors hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-900"
+                  className="flex min-h-16 min-w-0 items-center gap-3 rounded-xl border border-[var(--border)] bg-black/10 px-3 py-3 transition-colors hover:border-[var(--accent)]/40"
                 >
                   <Image
                     src={skill.icon}
                     alt=""
                     aria-hidden="true"
-                    width={48}
-                    height={48}
-                    sizes="48px"
-                    className="h-12 w-12 object-contain"
+                    width={28}
+                    height={28}
+                    sizes="28px"
+                    className="h-7 w-7 shrink-0 object-contain"
                   />
 
-                  <span className="text-center text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <span className="text-xs font-medium leading-4 text-[var(--muted)] sm:text-sm">
                     {skill.name}
                   </span>
                 </li>
@@ -87,7 +99,7 @@ export default function SkillSection() {
         ))}
       </div>
 
-      <div className="mt-16 space-y-10 border-t border-gray-200 pt-10 dark:border-gray-800">
+      <div className="mt-5 grid gap-4 md:grid-cols-2">
         <CapabilityGroup
           title="Engineering Capabilities"
           items={engineeringCapabilities}

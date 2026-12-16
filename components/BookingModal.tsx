@@ -47,8 +47,10 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
       }
       setSlots(data.slots);
       setStep("slot");
-    } catch (e: any) {
-      setError(e.message || "Could not load slots.");
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : "Could not load slots.",
+      );
     } finally {
       setLoadingSlots(false);
     }
@@ -67,8 +69,12 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
       if (!res.ok) throw new Error(data.error);
       setMeetLink(data.meetLink);
       setStep("success");
-    } catch (e: any) {
-      setError(e.message || "Something went wrong. Please try again.");
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -90,7 +96,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
   }
 
   const inputClass =
-    "w-full bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-purple-500 transition-colors";
+    "w-full rounded-xl border border-[var(--border)] bg-black/20 px-4 py-3 text-sm text-white placeholder-gray-500 transition-colors focus:border-[var(--accent)] focus:outline-none";
 
   return (
     <div
@@ -98,7 +104,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-md shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[#111617] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -127,7 +133,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
               <div
                 key={s}
                 className={`h-1 flex-1 rounded-full transition-colors ${
-                  s === step ? "bg-purple-500" : "bg-gray-700"
+                  s === step ? "bg-[var(--accent)]" : "bg-gray-700"
                 }`}
               />
             ))}
@@ -151,7 +157,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
             <button
               disabled={!booking.date || loadingSlots}
               onClick={handleDateSubmit}
-              className="w-full bg-purple-600 hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium py-2.5 rounded-lg transition-colors text-sm"
+              className="w-full rounded-full bg-[var(--accent)] py-3 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
             >
               {loadingSlots ? "Checking availability…" : "See available times →"}
             </button>
@@ -169,8 +175,8 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
                   onClick={() => setBooking({ ...booking, slot })}
                   className={`py-2 px-3 rounded-lg border text-sm font-medium transition-colors ${
                     booking.slot === slot
-                      ? "bg-purple-600 border-purple-500 text-white"
-                      : "bg-gray-800 border-gray-700 text-gray-300 hover:border-purple-500"
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[#11170d]"
+                      : "border-gray-700 bg-gray-800 text-gray-300 hover:border-[var(--accent)]"
                   }`}
                 >
                   {formatSlot(slot)}
@@ -187,7 +193,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
               <button
                 disabled={!booking.slot}
                 onClick={() => setStep("details")}
-                className="bg-purple-600 hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium px-5 py-2 rounded-lg transition-colors text-sm"
+                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Continue →
               </button>
@@ -230,7 +236,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
               <button
                 disabled={!booking.name || !booking.email || submitting}
                 onClick={handleSubmit}
-                className="bg-purple-600 hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium px-5 py-2 rounded-lg transition-colors text-sm"
+                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {submitting ? "Booking…" : "Confirm booking"}
               </button>
@@ -241,11 +247,13 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
         {/* Step: Success */}
         {step === "success" && (
           <div className="p-6 text-center space-y-4">
-            <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mx-auto text-white text-xl">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-xl text-[#11170d]">
               ✓
             </div>
             <div>
-              <h4 className="text-white font-semibold text-lg">You're booked!</h4>
+              <h4 className="text-white font-semibold text-lg">
+                You&apos;re booked!
+              </h4>
               <p className="text-gray-400 text-sm mt-1">
                 Check your email for the confirmation and Google Meet link.
               </p>
@@ -269,7 +277,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
                 href={meetLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block bg-purple-600 hover:bg-purple-500 text-white font-medium px-6 py-2.5 rounded-lg transition-colors text-sm"
+                className="inline-block rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white"
               >
                 Open Google Meet
               </a>

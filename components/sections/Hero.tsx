@@ -1,27 +1,12 @@
 
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
-import { FiExternalLink } from "react-icons/fi";
+import { FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
 
-const highlights = [
-  "1,100+ DSA Problems Solved",
-  "Backend Engineering & Automation",
-  "ICPC Asia Dhaka Regional 2024",
-  "ICPC UK and Ireland 2026",
-];
-const actions = [
-  {
-    label: "GitHub",
-    href: "https://github.com/mamun700263",
-    icon: FaGithub,
-    external: true,
-  },
-  {
-    label: "Projects",
-    href: "#projects",
-    icon: FiExternalLink,
-    external: false,
-  },
+const proofPoints = [
+  { value: "500+", label: "people supported" },
+  { value: "1,100+", label: "problems solved" },
+  { value: "ICPC", label: "regional finalist" },
 ];
 
 export default function HeroSection() {
@@ -29,88 +14,90 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-24"
+      className="relative mx-auto grid min-h-[calc(100svh-5rem)] w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 sm:px-8 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:py-20 lg:px-12"
     >
-      <div id="hero-text" className="min-w-0">
-        <p className="mb-3 text-sm font-medium tracking-wide text-gray-500 dark:text-gray-400">
-          Backend Engineer · Computer Science Student
+      <div id="hero-text" className="relative z-10 min-w-0">
+        <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)] sm:text-sm">
+          <span className="h-px w-8 bg-[var(--accent)]" />
+          Backend engineer · Chester, UK
         </p>
 
         <h1
           id="hero-heading"
-          className="mb-6 text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white md:text-5xl"
+          className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.06em] text-[var(--foreground)] sm:text-6xl lg:text-7xl"
         >
-          I&apos;m{" "}
-          <span className="text-gray-600 dark:text-gray-300">
-            Md Abdullah All Mamun
-          </span>
+          I build the systems{" "}
+          <span className="text-[var(--accent)]">behind the scenes.</span>
         </h1>
 
-        <p className="mb-6 max-w-xl text-lg leading-relaxed text-gray-600 dark:text-gray-300 md:text-xl">
-          I build reliable backend systems, production APIs, and automation
-          platforms using Python, Django, FastAPI, and modern infrastructure.
+        <p className="mt-7 max-w-xl text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
+          I&apos;m Md Abdullah All Mamun, a backend engineer building reliable
+          APIs, automation, and the infrastructure that helps products scale.
+          My toolkit: Python, Django, FastAPI, and PostgreSQL.
         </p>
 
-        <p className="text-sm leading-relaxed text-gray-500 dark:text-gray-400 md:text-base">
-          Available for eligible part-time work during UK university term
-          time and full-time work during university vacations, subject to
-          visa conditions.
-        </p>
-
-        <div className="mt-8 flex flex-wrap gap-4">
-          {actions.map(({ label, href, icon: Icon, external }) => (
-            <a
-              key={label}
-              href={href}
-              {...(external
-                ? {
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  }
-                : {})}
-              className={
-                "inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold transition-colors " +
-                (label === "GitHub"
-                  ? "bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
-                  : "border border-gray-300 text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800")
-              }
-            >
-              <Icon aria-hidden="true" size={18} />
-              {label}
-            </a>
-          ))}
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[#11170d] transition-transform hover:-translate-y-0.5"
+          >
+            Explore my work
+            <FiArrowDownRight aria-hidden="true" size={17} />
+          </a>
+          <a
+            href="https://github.com/mamun700263"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--border)] px-6 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <FaGithub aria-hidden="true" size={17} />
+            GitHub
+            <FiArrowUpRight aria-hidden="true" size={15} />
+          </a>
         </div>
 
-        <ul
-          aria-label="Professional highlights"
-          className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-gray-500 dark:text-gray-400"
-        >
-          {highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
+        <dl className="mt-14 grid max-w-xl grid-cols-3 border-t border-[var(--border)] pt-6">
+          {proofPoints.map(({ value, label }) => (
+            <div key={label} className="pr-3 sm:pr-5">
+              <dt className="text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
+                {value}
+              </dt>
+              <dd className="mt-1 text-[11px] leading-4 text-[var(--muted)] sm:text-xs">
+                {label}
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
 
       <div
         id="hero-image"
-        className="flex justify-center md:justify-end"
+        className="relative mx-auto w-full max-w-md md:ml-auto"
       >
-        <div
-          className="
-            w-64 max-w-full md:w-96
-            [mask-image:radial-gradient(ellipse_75%_85%_at_center,black_55%,transparent_100%)]
-            [-webkit-mask-image:radial-gradient(ellipse_75%_85%_at_center,black_55%,transparent_100%)]
-          "
-        >
+        <div className="absolute -inset-4 rounded-[2rem] border border-[var(--accent)]/20 sm:-inset-6" />
+        <div className="absolute -right-3 -top-3 h-24 w-24 rounded-full bg-[var(--accent)]/10 blur-2xl sm:-right-8 sm:-top-8" />
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[var(--surface)]">
           <Image
             src="/profile_left.png"
             alt="Portrait of Md Abdullah All Mamun"
-            width={400}
-            height={400}
+            fill
             priority
-            sizes="(max-width: 767px) 256px, 384px"
-            className="h-auto w-full"
+            sizes="(max-width: 767px) 85vw, (max-width: 1279px) 40vw, 460px"
+            className="object-cover object-center"
           />
+        </div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+              Md Abdullah All Mamun
+            </p>
+            <p className="mt-1 text-sm text-[var(--muted)]">
+              Backend engineer
+            </p>
+          </div>
+          <p className="rounded-full border border-[var(--border)] px-4 py-2 text-xs font-medium text-[var(--foreground)]">
+            Backend · Systems · APIs
+          </p>
         </div>
       </div>
     </section>

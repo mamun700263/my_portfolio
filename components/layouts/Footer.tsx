@@ -1,77 +1,65 @@
 import Link from "next/link";
 
+const navigation = [
+  { label: "About", href: "/#about" },
+  { label: "Expertise", href: "/#skills" },
+  { label: "Work", href: "/#projects" },
+  { label: "Contact", href: "/#contact" },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-gray-950 border-t border-gray-800 text-gray-300">
-      <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
-
-        {/* Brand */}
-        <div>
-          <h3 className="text-white text-lg font-semibold">
+    <footer className="border-t border-[var(--border)] bg-black/20">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-10 sm:px-8 md:grid-cols-[1fr_auto_auto] md:items-start md:gap-16 lg:px-12">
+        <div className="max-w-sm">
+          <Link href="/" className="text-sm font-semibold text-[var(--foreground)]">
             Md Abdullah All Mamun
-          </h3>
-          <p className="mt-2 text-sm text-gray-400">
-            Backend engineer building scalable systems and automation platforms.
+          </Link>
+          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+            Building dependable backend systems, APIs, and automation for
+            products that matter.
           </p>
         </div>
 
-        {/* Navigation */}
         <div>
-          <h4 className="text-white font-semibold mb-3">Navigation</h4>
-          <ul className="space-y-2">
-            <li>
-              <Link href="#about" className="hover:text-purple-400 transition">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="#skills" className="hover:text-purple-400 transition">
-                Skills
-              </Link>
-            </li>
-            <li>
-              <Link href="#projects" className="hover:text-purple-400 transition">
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link href="#contact" className="hover:text-purple-400 transition">
-                Contact
-              </Link>
-            </li>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+            Explore
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 md:grid-cols-1">
+            {navigation.map(({ label, href }) => (
+              <li key={label}>
+                <Link
+                  href={href}
+                  className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Connect */}
         <div>
-          <h4 className="text-white font-semibold mb-3">Connect</h4>
-          <ul className="space-y-2">
-            <li>
-              <a
-                href="mailto:mamun700263@gmail.com"
-                className="hover:text-purple-400 transition"
-              >
-                Email
-              </a>
-            </li>
-
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+            Elsewhere
+          </h2>
+          <ul className="mt-4 space-y-3">
             <li>
               <a
                 href="https://github.com/mamun700263"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-purple-400 transition"
+                className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
               >
                 GitHub
               </a>
             </li>
-
             <li>
               <a
                 href="https://www.linkedin.com/in/md-abdullah-all-mamun/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-purple-400 transition"
+                className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
               >
                 LinkedIn
               </a>
@@ -80,9 +68,10 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom line */}
-      <div className="border-t border-gray-800 text-center py-4 text-sm text-gray-500">
-        © 2026 Md Abdullah All Mamun. All rights reserved.
+      <div className="border-t border-[var(--border)]">
+        <p className="mx-auto max-w-7xl px-6 py-4 text-xs text-[var(--muted)] sm:px-8 lg:px-12">
+          © {new Date().getFullYear()} Md Abdullah All Mamun. Built with care.
+        </p>
       </div>
     </footer>
   );
