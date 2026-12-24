@@ -81,7 +81,7 @@ export default function SkillSection({
                 >
                   <Image
                     src={skill.icon}
-                    alt=""
+                    alt={skill.alt}
                     aria-hidden="true"
                     width={28}
                     height={28}

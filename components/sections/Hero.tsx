@@ -6,7 +6,7 @@ import { FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
 const proofPoints = [
   { value: "500+", label: "people supported" },
   { value: "1,100+", label: "problems solved" },
-  { value: "ICPC", label: "regional finalist" },
+  { value: "ICPC", label: "ASIA Dhaka & UKIEPC" },
 ];
 
 export default function HeroSection() {
