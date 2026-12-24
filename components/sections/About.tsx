@@ -16,10 +16,10 @@ const codingProfiles = [
 ];
 
 const highlights = [
-  { label: "Currently", value: "BSc Computer Science" },
-  { label: "University", value: "Wrexham University" },
-  { label: "Speciality", value: "Backend engineering" },
-  { label: "Competition", value: "ICPC Dhaka Regional 2024" },
+  { label: "Currently", value: "BSc Computer Science (Level 5)" },
+  { label: "University", value: "Wrexham University, UK" },
+  { label: "Focus", value: "Backend engineering" },
+  { label: "Initiative", value: "Co-founder, TAV DEV" },
 ];
 
 export default function AboutSection({
@@ -45,7 +45,7 @@ export default function AboutSection({
             className="max-w-sm text-3xl font-semibold leading-tight tracking-[-0.04em] text-[var(--foreground)] sm:text-4xl"
           >
             Practical engineering.{" "}
-            <span className="text-[var(--muted)]">Curious by nature.</span>
+            <span className="text-[var(--muted)]">Clear ownership.</span>
           </Heading>
           <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[var(--border)] pt-6">
             {highlights.map(({ label, value }) => (
@@ -63,28 +63,32 @@ export default function AboutSection({
 
         <div className="max-w-3xl space-y-5 text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
           <p>
-            I&apos;m a Computer Science student at{" "}
+            I&apos;m a Computer Science undergraduate at{" "}
             <strong className="font-medium text-[var(--foreground)]">
               Wrexham University
-            </strong>{" "}
-            and a backend engineer focused on Python, Django, FastAPI,
-            PostgreSQL, Redis, and Docker.
+            </strong>
+            , currently in my second year. Most of my work sits on the
+            backend—designing APIs, background workflows, and databases that
+            stay predictable under real use.
           </p>
           <p>
-            I care about software that holds up in the real world: clear APIs,
-            predictable data, and systems people can depend on. I helped build
-            a school platform used by{" "}
+            I contributed to a school management platform used by{" "}
             <strong className="font-medium text-[var(--accent)]">
               500+ students, teachers, and staff
-            </strong>{" "}
-            and an uptime monitor with background workers and concurrency-safe
-            quota management.
+            </strong>
+            , and built an uptime monitor with background workers and
+            concurrency-safe quota handling. Through{" "}
+            <strong className="font-medium text-[var(--foreground)]">
+              TAV DEV
+            </strong>
+            , a small development initiative I co-founded, I also work directly
+            with clients—gathering requirements, managing delivery, and stepping
+            into frontend work when a project needs it.
           </p>
           <p>
-            Outside product work, I&apos;ve solved 1,100+ algorithm problems
-            and represented my university at ICPC. I also helped organise
-            Wrexham&apos;s first ICPC team and enjoy sharing what I learn with
-            other engineers.
+            I spend a lot of my spare time solving algorithmic problems—over
+            1,100 so far—and have competed in ICPC Asia Dhaka Regional 2024 and
+            UKIEPC 2026.
           </p>
           <a
             href="https://www.linkedin.com/in/md-abdullah-all-mamun"
