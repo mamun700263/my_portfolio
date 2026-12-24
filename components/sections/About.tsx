@@ -33,7 +33,7 @@ export default function AboutSection({
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-y border-[var(--border)] bg-white/[0.015]"
+      className="border-y border-[var(--border)] bg-[var(--surface)]"
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-8 md:grid-cols-[0.7fr_1.3fr] md:gap-20 md:py-28 lg:px-12">
         <div>
@@ -90,7 +90,7 @@ export default function AboutSection({
             href="https://www.linkedin.com/in/md-abdullah-all-mamun"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 pt-2 text-sm font-medium text-[var(--accent)] transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 pt-2 text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
           >
             Connect on LinkedIn
             <FiArrowUpRight aria-hidden="true" />

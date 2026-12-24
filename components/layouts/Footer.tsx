@@ -9,7 +9,7 @@ const navigation = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] bg-black/20">
+    <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-10 sm:px-8 md:grid-cols-[1fr_auto_auto] md:items-start md:gap-16 lg:px-12">
         <div className="max-w-sm">
           <Link href="/" className="text-sm font-semibold text-[var(--foreground)]">

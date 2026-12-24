@@ -96,7 +96,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[var(--border)] bg-black/20 px-4 py-3 text-sm text-white placeholder-gray-500 transition-colors focus:border-[var(--accent)] focus:outline-none";
+    "w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors focus:border-[var(--accent)]";
 
   return (
     <div
@@ -104,15 +104,15 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[#111617] shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex justify-between items-start p-6 border-b border-gray-700">
+        <div className="flex justify-between items-start p-6 border-b border-[var(--border)]">
           <div>
-            <h3 className="text-white font-semibold text-lg">Book a meeting</h3>
+            <h3 className="text-[var(--foreground)] font-semibold text-lg">Book a meeting</h3>
             {step !== "date" && step !== "success" && (
-              <p className="text-gray-400 text-sm mt-0.5">
+              <p className="text-[var(--muted)] text-sm mt-0.5">
                 {booking.date && formatDate(booking.date)}
                 {booking.slot && ` · ${formatSlot(booking.slot)}`}
               </p>
@@ -120,7 +120,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
           </div>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-300 transition-colors text-xl leading-none"
+            className="text-[var(--muted)] hover:text-[var(--foreground)] transition-colors text-xl leading-none"
           >
             ✕
           </button>
@@ -133,7 +133,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
               <div
                 key={s}
                 className={`h-1 flex-1 rounded-full transition-colors ${
-                  s === step ? "bg-[var(--accent)]" : "bg-gray-700"
+                  s === step ? "bg-[var(--accent)]" : "bg-[var(--surface-raised)]"
                 }`}
               />
             ))}
@@ -143,7 +143,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
         {/* Step: Pick date */}
         {step === "date" && (
           <div className="p-6 space-y-4">
-            <p className="text-gray-400 text-sm">Select a date for your meeting</p>
+            <p className="text-[var(--muted)] text-sm">Select a date for your meeting</p>
             <input
               type="date"
               min={today}
@@ -157,7 +157,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
             <button
               disabled={!booking.date || loadingSlots}
               onClick={handleDateSubmit}
-              className="w-full rounded-full bg-[var(--accent)] py-3 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="w-full rounded-full bg-[var(--accent)] py-3 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {loadingSlots ? "Checking availability…" : "See available times →"}
             </button>
@@ -167,7 +167,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
         {/* Step: Pick slot */}
         {step === "slot" && (
           <div className="p-6 space-y-4">
-            <p className="text-gray-400 text-sm">Choose a time that works for you</p>
+            <p className="text-[var(--muted)] text-sm">Choose a time that works for you</p>
             <div className="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
               {slots.map((slot) => (
                 <button
@@ -175,8 +175,8 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
                   onClick={() => setBooking({ ...booking, slot })}
                   className={`py-2 px-3 rounded-lg border text-sm font-medium transition-colors ${
                     booking.slot === slot
-                      ? "border-[var(--accent)] bg-[var(--accent)] text-[#11170d]"
-                      : "border-gray-700 bg-gray-800 text-gray-300 hover:border-[var(--accent)]"
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--background)]"
+                      : "border-[var(--border)] bg-[var(--surface-raised)] text-[var(--muted)] hover:border-[var(--accent)]"
                   }`}
                 >
                   {formatSlot(slot)}
@@ -186,14 +186,14 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
             <div className="flex justify-between items-center pt-1">
               <button
                 onClick={() => setStep("date")}
-                className="text-gray-500 hover:text-gray-300 text-sm transition-colors"
+                className="text-[var(--muted)] hover:text-[var(--foreground)] text-sm transition-colors"
               >
                 ← Back
               </button>
               <button
                 disabled={!booking.slot}
                 onClick={() => setStep("details")}
-                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Continue →
               </button>
@@ -204,7 +204,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
         {/* Step: Details */}
         {step === "details" && (
           <div className="p-6 space-y-3">
-            <p className="text-gray-400 text-sm">Just a few details</p>
+            <p className="text-[var(--muted)] text-sm">Just a few details</p>
             <input
               placeholder="Your name"
               value={booking.name}
@@ -229,14 +229,14 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
             <div className="flex justify-between items-center pt-1">
               <button
                 onClick={() => setStep("slot")}
-                className="text-gray-500 hover:text-gray-300 text-sm transition-colors"
+                className="text-[var(--muted)] hover:text-[var(--foreground)] text-sm transition-colors"
               >
                 ← Back
               </button>
               <button
                 disabled={!booking.name || !booking.email || submitting}
                 onClick={handleSubmit}
-                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {submitting ? "Booking…" : "Confirm booking"}
               </button>
@@ -247,29 +247,29 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
         {/* Step: Success */}
         {step === "success" && (
           <div className="p-6 text-center space-y-4">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-xl text-[#11170d]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--success)] text-xl text-[var(--background)]">
               ✓
             </div>
             <div>
-              <h4 className="text-white font-semibold text-lg">
+              <h4 className="text-[var(--foreground)] font-semibold text-lg">
                 You&apos;re booked!
               </h4>
-              <p className="text-gray-400 text-sm mt-1">
+              <p className="text-[var(--muted)] text-sm mt-1">
                 Check your email for the confirmation and Google Meet link.
               </p>
             </div>
-            <div className="bg-gray-800 rounded-xl p-4 text-left space-y-2">
+            <div className="bg-[var(--surface-raised)] rounded-xl p-4 text-left space-y-2">
               <div className="flex justify-between text-sm">
-                <span className="text-gray-500">Date</span>
-                <span className="text-gray-200">{formatDate(booking.date)}</span>
+                <span className="text-[var(--muted)]">Date</span>
+                <span className="text-[var(--foreground)]">{formatDate(booking.date)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-gray-500">Time</span>
-                <span className="text-gray-200">{formatSlot(booking.slot)}</span>
+                <span className="text-[var(--muted)]">Time</span>
+                <span className="text-[var(--foreground)]">{formatSlot(booking.slot)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-gray-500">Duration</span>
-                <span className="text-gray-200">30 minutes</span>
+                <span className="text-[var(--muted)]">Duration</span>
+                <span className="text-[var(--foreground)]">30 minutes</span>
               </div>
             </div>
             {meetLink && (
@@ -277,14 +277,14 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
                 href={meetLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white"
+                className="inline-block rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-[var(--accent-hover)]"
               >
                 Open Google Meet
               </a>
             )}
             <button
               onClick={onClose}
-              className="block w-full text-gray-500 hover:text-gray-300 text-sm transition-colors pt-1"
+              className="block w-full text-[var(--muted)] hover:text-[var(--foreground)] text-sm transition-colors pt-1"
             >
               Close
             </button>

@@ -26,10 +26,9 @@ export default function HeroSection() {
           id="hero-heading"
           className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.06em] text-[var(--foreground)] sm:text-6xl lg:text-7xl"
         >
-          I build the systems{" "}
-          <span className="text-[var(--accent)]">behind the scenes.</span>
+          You can rely on the systems{" "}
+          <span className="text-[var(--accent)]">I build.</span>
         </h1>
-
         <p className="mt-7 max-w-xl text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
           I&apos;m Md Abdullah All Mamun, a backend engineer building reliable
           APIs, automation, and the infrastructure that helps products scale.
@@ -39,7 +38,7 @@ export default function HeroSection() {
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <a
             href="#projects"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[#11170d] transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--background)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
           >
             Explore my work
             <FiArrowDownRight aria-hidden="true" size={17} />
@@ -76,7 +75,7 @@ export default function HeroSection() {
       >
         <div className="absolute -inset-4 rounded-[2rem] border border-[var(--accent)]/20 sm:-inset-6" />
         <div className="absolute -right-3 -top-3 h-24 w-24 rounded-full bg-[var(--accent)]/10 blur-2xl sm:-right-8 sm:-top-8" />
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[var(--surface)]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--surface)]">
           <Image
             src="/profile_left.png"
             alt="Portrait of Md Abdullah All Mamun"

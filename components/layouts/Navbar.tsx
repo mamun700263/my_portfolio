@@ -23,7 +23,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[#090c0d]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-xl">
         <nav
           aria-label="Main navigation"
           className="mx-auto flex min-h-[4.5rem] max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-12"
@@ -34,7 +34,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             aria-label="Md Abdullah All Mamun, home"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--accent)] text-xs font-bold tracking-tight text-[#11170d]">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--accent)] text-xs font-bold tracking-tight text-[var(--background)]">
               MM
             </span>
             <span className="leading-tight">
@@ -81,7 +81,7 @@ export default function Navbar() {
         {open && (
           <div
             id="mobile-navigation"
-            className="border-t border-[var(--border)] bg-[#090c0d] px-6 py-4 sm:px-8 md:hidden"
+            className="border-t border-[var(--border)] bg-[var(--background)] px-6 py-4 sm:px-8 md:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col">
               {navigation.map(({ label, href }) => (
@@ -97,7 +97,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={openBooking}
-                className="mt-4 min-h-11 self-start rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[#11170d]"
+                className="mt-4 min-h-11 self-start rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-[var(--accent-hover)]"
               >
                 Book a call
               </button>

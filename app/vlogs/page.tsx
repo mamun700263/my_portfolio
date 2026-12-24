@@ -22,7 +22,7 @@ export default function VlogsPage() {
       </p>
       <Link
         href="/#projects"
-        className="mt-8 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white"
+        className="mt-8 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-[var(--accent-hover)]"
       >
         Explore selected work
       </Link>

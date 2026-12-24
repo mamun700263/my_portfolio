@@ -11,7 +11,7 @@ const initialForm = {
 };
 
 const fieldClass =
-  "min-h-12 rounded-xl border border-[var(--border)] bg-black/20 px-4 text-sm text-[var(--foreground)] placeholder:text-white/30 focus:border-[var(--accent)] focus:outline-none";
+  "min-h-12 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]";
 
 export default function EmailForm() {
   const [form, setForm] = useState(initialForm);
@@ -118,7 +118,7 @@ export default function EmailForm() {
       <button
         type="submit"
         disabled={status === "Sending..."}
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[#11170d] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "Sending..." ? "Sending..." : "Send message"}
       </button>
@@ -129,7 +129,9 @@ export default function EmailForm() {
           className={`text-sm ${
             status.startsWith("Error:")
               ? "text-red-400"
-              : "text-[var(--accent)]"
+              : status === "Message sent successfully!"
+                ? "text-[var(--success)]"
+                : "text-[var(--muted)]"
           }`}
         >
           {status}

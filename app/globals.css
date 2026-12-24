@@ -1,17 +1,31 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #090c0d;
-  --foreground: #f1f5f2;
-  --muted: #9aa6a0;
-  --accent: #c3f584;
-  --surface: #111617;
-  --border: rgba(209, 224, 214, 0.12);
+  --background: #0B1220;
+  --foreground: #F3F5F8;
+  --muted: #A6B3C5;
+
+  --accent: #3987F7;
+  --accent-hover: #5A9BFF;
+
+  --surface: #101B2D;
+  --surface-raised: #19273A;
+
+  --border: rgba(190, 207, 229, 0.13);
+  --success: #70D6B3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-success: var(--success);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -28,7 +42,11 @@ html {
 body {
   min-width: 320px;
   background:
-    radial-gradient(ellipse at 75% 4%, rgba(86, 122, 64, 0.12), transparent 34rem),
+    radial-gradient(
+      ellipse at 75% 4%,
+      rgba(57, 135, 247, 0.12),
+      transparent 34rem
+    ),
     var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
@@ -36,7 +54,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #10150b;
+  color: var(--background);
 }
 
 a,

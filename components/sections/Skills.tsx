@@ -14,7 +14,7 @@ function CapabilityGroup({
   items: string[];
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-white/[0.02] p-5 sm:p-6">
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
       <h3 className="mb-4 text-base font-semibold text-[var(--foreground)]">
         {title}
       </h3>
@@ -77,7 +77,7 @@ export default function SkillSection({
               {category.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="flex min-h-16 min-w-0 items-center gap-3 rounded-xl border border-[var(--border)] bg-black/10 px-3 py-3 transition-colors hover:border-[var(--accent)]/40"
+                  className="flex min-h-16 min-w-0 items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-3 transition-colors hover:border-[var(--accent)]/40"
                 >
                   <Image
                     src={skill.icon}

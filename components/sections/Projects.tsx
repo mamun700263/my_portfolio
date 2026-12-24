@@ -13,7 +13,7 @@ export default function ProjectSection({
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-y border-[var(--border)] bg-white/[0.015]"
+      className="border-y border-[var(--border)] bg-[var(--surface)]"
     >
       <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 md:py-28 lg:px-12">
         <div className="mb-12 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
@@ -38,7 +38,7 @@ export default function ProjectSection({
           {projects.map((project, index) => (
             <article
               key={project.name}
-              className="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-white/25"
+              className="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent)]/50"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-black/20">
                 <Image
@@ -81,7 +81,7 @@ export default function ProjectSection({
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-8 items-center gap-2 font-medium text-[var(--accent)] transition-colors hover:text-white"
+                    className="inline-flex min-h-8 items-center gap-2 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
                   >
                     <FiExternalLink aria-hidden="true" />
                     Visit live project
@@ -92,7 +92,7 @@ export default function ProjectSection({
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-8 items-center gap-2 text-[var(--muted)] transition-colors hover:text-white"
+                      className="inline-flex min-h-8 items-center gap-2 text-[var(--muted)] transition-colors hover:text-[var(--accent-hover)]"
                     >
                       <FiGithub aria-hidden="true" />
                       Source code
