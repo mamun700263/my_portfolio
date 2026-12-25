@@ -8,6 +8,7 @@ import BookingModal from "../BookingModal";
 const navigation = [
   { label: "About", href: "/#about" },
   { label: "Expertise", href: "/#skills" },
+  { label: "Competitive", href: "/#competitive-programming" },
   { label: "Work", href: "/#projects" },
   { label: "Contact", href: "/#contact" },
 ];

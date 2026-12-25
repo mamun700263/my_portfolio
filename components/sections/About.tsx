@@ -87,8 +87,8 @@ export default function AboutSection({
           </p>
           <p>
             I spend a lot of my spare time solving algorithmic problems—over
-            1,100 so far—and have competed in ICPC Asia Dhaka Regional 2024 and
-            UKIEPC 2026.
+            1,100 so far—and compete across ICPC events, while helping build
+            a programming team community at Wrexham University.
           </p>
           <a
             href="https://www.linkedin.com/in/md-abdullah-all-mamun"
